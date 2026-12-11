@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Control de Asistencia (Django)
 
 ![Python](https://img.shields.io/badge/python-3.13-blue.svg)
@@ -242,3 +243,6 @@ La app queda en `https://nkm-asistencia.<tu-subdominio>.workers.dev`.
 Para un dominio propio, agrega la variable `EXTRA_ALLOWED_HOSTS` (ej. `asistencia.midominio.com`).
 
 Alternativa sin consola: en el panel de Cloudflare → Workers & Pages → Create → Import a repository, elige este repo y añade los secrets `DATABASE_URL` y `SECRET_KEY` en Settings → Variables.
+=======
+# NKM-DICIEMBRE--ASSITEN
+>>>>>>> 1f7d69e9a706ff9ed68072676faa5220fee459a0

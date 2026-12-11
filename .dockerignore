@@ -1,0 +1,13 @@
+.git
+.env
+.dev.vars
+node_modules
+.wrangler
+src
+package.json
+package-lock.json
+wrangler.jsonc
+__pycache__
+*.pyc
+staticfiles
+preview_*.html

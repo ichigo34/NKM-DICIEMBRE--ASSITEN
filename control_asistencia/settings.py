@@ -33,8 +33,8 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-build-placeholder-not-for-
 DEBUG = str(os.getenv('DEBUG', 'False')).lower() in ['1', 'true', 'yes', 'on']
 
 
-# Cloudflare Workers (*.workers.dev) + dominios propios via EXTRA_ALLOWED_HOSTS (separados por coma)
-ALLOWED_HOSTS = ['.workers.dev', 'localhost', '127.0.0.1'] + [
+# Render (*.onrender.com) + dominios propios via EXTRA_ALLOWED_HOSTS (separados por coma)
+ALLOWED_HOSTS = ['.onrender.com', '.workers.dev', 'localhost', '127.0.0.1'] + [
     h.strip() for h in os.getenv('EXTRA_ALLOWED_HOSTS', '').split(',') if h.strip()
 ]
 
@@ -42,10 +42,11 @@ ALLOWED_HOSTS = ['.workers.dev', 'localhost', '127.0.0.1'] + [
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 CSRF_TRUSTED_ORIGINS = [
+    'https://*.onrender.com',
     'https://*.workers.dev',
     'http://127.0.0.1:8000',
     'http://localhost:8000',
-] + [f'https://{h.lstrip(".")}' for h in ALLOWED_HOSTS[3:]]
+] + [f'https://{h.lstrip(".")}' for h in ALLOWED_HOSTS[4:]]
 
 # Application definition
 
@@ -95,7 +96,7 @@ DATABASE_URL = os.getenv('DATABASE_URL', '').strip()
 if not DATABASE_URL:
     raise ImproperlyConfigured(
         'Falta DATABASE_URL. Configura la URL PostgreSQL de Supabase en las '
-        'secrets del Worker de Cloudflare (wrangler secret put DATABASE_URL). SQLite esta deshabilitado.'
+        'variables de entorno del servicio en Render (Environment). SQLite esta deshabilitado.'
     )
 try:
     database = dj_database_url.parse(

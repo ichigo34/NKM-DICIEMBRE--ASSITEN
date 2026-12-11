@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Control de Asistencia (Django)
 
 ![Python](https://img.shields.io/badge/python-3.13-blue.svg)
@@ -222,27 +221,14 @@ La carga manual es `python manage.py cargar_empleados` (comando Django, no el sc
 independiente del mismo nombre). No ejecutar cargas contra una base equivocada.
 Una contrasena con `@` necesita `%40` dentro de la URL, codificado una sola vez.
 Nunca publicar `DATABASE_URL` ni `SECRET_KEY` en capturas o repositorios.
-"# NKM-NOVIEMBRE" 
-"# NKM-NOVIEMBRE" 
 
 ---
 
-## Despliegue en Cloudflare (Workers + Containers)
+## Despliegue gratis en Render
 
-Requisitos: Node.js 20+, Docker Desktop encendido y una cuenta de Cloudflare (plan Workers Paid para Containers).
+1. Entra a https://dashboard.render.com y conecta tu cuenta de GitHub.
+2. **New → Blueprint** y elige este repositorio (Render lee `render.yaml`).
+3. Cuando lo pida, pega tu `DATABASE_URL` (Session pooler de Supabase). `SECRET_KEY` se genera sola.
+4. Pulsa **Apply**. La app queda en `https://nkm-asistencia.onrender.com` (o similar).
 
-```bash
-npm install
-npx wrangler login
-npx wrangler secret put DATABASE_URL   # URL Session pooler de Supabase
-npx wrangler secret put SECRET_KEY     # clave larga y aleatoria
-npx wrangler deploy
-```
-
-La app queda en `https://nkm-asistencia.<tu-subdominio>.workers.dev`.
-Para un dominio propio, agrega la variable `EXTRA_ALLOWED_HOSTS` (ej. `asistencia.midominio.com`).
-
-Alternativa sin consola: en el panel de Cloudflare → Workers & Pages → Create → Import a repository, elige este repo y añade los secrets `DATABASE_URL` y `SECRET_KEY` en Settings → Variables.
-=======
-# NKM-DICIEMBRE--ASSITEN
->>>>>>> 1f7d69e9a706ff9ed68072676faa5220fee459a0
+Plan gratuito: la app se duerme tras 15 minutos sin visitas y tarda ~1 minuto en despertar.

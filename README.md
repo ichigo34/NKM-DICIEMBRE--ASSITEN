@@ -224,11 +224,13 @@ Nunca publicar `DATABASE_URL` ni `SECRET_KEY` en capturas o repositorios.
 
 ---
 
-## Despliegue gratis en Render
+## Despliegue gratis en Vercel
 
-1. Entra a https://dashboard.render.com y conecta tu cuenta de GitHub.
-2. **New → Blueprint** y elige este repositorio (Render lee `render.yaml`).
-3. Cuando lo pida, pega tu `DATABASE_URL` (Session pooler de Supabase). `SECRET_KEY` se genera sola.
-4. Pulsa **Apply**. La app queda en `https://nkm-asistencia.onrender.com` (o similar).
+1. Entra a https://vercel.com/new e importa este repositorio de GitHub.
+2. Antes de pulsar **Deploy**, abre **Environment Variables** y agrega:
+   - `DATABASE_URL`: URL Session pooler de Supabase
+   - `SECRET_KEY`: clave larga y aleatoria
+3. Pulsa **Deploy**. Vercel detecta Django (`manage.py`) solo y sirve los estaticos desde su CDN.
 
-Plan gratuito: la app se duerme tras 15 minutos sin visitas y tarda ~1 minuto en despertar.
+La base de datos debe tener las migraciones aplicadas. Si es una base nueva, ejecuta una vez en tu PC:
+`python manage.py migrate` (con `DATABASE_URL` en tu `.env`).

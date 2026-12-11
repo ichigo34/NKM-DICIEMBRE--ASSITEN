@@ -6,3 +6,5 @@ staticfiles/
 db.sqlite3
 node_modules/
 .wrangler/
+.env.local
+.vercel/
